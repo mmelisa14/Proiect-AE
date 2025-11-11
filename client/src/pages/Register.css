@@ -1,0 +1,94 @@
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+}
+
+/* card alb semi-transparent */
+.register-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 40px 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  width: 380px;
+  text-align: center;
+}
+
+/* titlu */
+.register-title {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+/* inputuri și select */
+.register-card input,
+.register-card select {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.register-card input:focus,
+.register-card select:focus {
+  border-color: #000;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* buton */
+.register-card button {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.register-card button:hover {
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+}
+
+/* mesaje */
+.error-msg {
+  color: #c00;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.success-msg {
+  color: #008000;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+/* link spre login */
+.login-link {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.login-link a {
+  color: #000;
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.login-link a:hover {
+  color: #444;
+}

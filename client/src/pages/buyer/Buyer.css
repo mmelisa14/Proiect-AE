@@ -1,0 +1,400 @@
+.buyer-dashboard {
+  display: flex;
+  min-height: 100vh;
+  
+
+  background-size: contain;
+}
+
+.buyer-sidebar {
+  width: 220px;
+  background: #000;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.buyer-sidebar button {
+  background: transparent;
+  border: none;
+  color: white;
+  margin: 8px 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.buyer-sidebar button.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.buyer-content {
+  flex: 1;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+
+/* ====== Pagina Produse (Cumpărător) ====== */
+.buyer-products-page {
+  position: relative;
+  width: 100%;
+  color: #333;
+}
+
+.buyer-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.buyer-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.buyer-product-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buyer-product-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.buyer-product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.btn-add-cart {
+  background-color: #000;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.btn-add-cart:hover {
+  background-color: #333;
+}
+
+/* ====== Mesaj central ====== */
+.centered-message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.message-box {
+  background: white;
+  padding: 25px 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.message-box p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.btn-ok {
+  background-color: #000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-ok:hover {
+  background-color: #333;
+}
+
+
+/* ===========================
+   GRID DE PRODUSE
+=========================== */
+.buyer-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); /* max 3 pe linie */
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* ===========================
+   CARD PRODUS
+=========================== */
+.buyer-product-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.3s;
+}
+
+.buyer-product-card:hover {
+  transform: translateY(-5px);
+}
+
+.buyer-product-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.buyer-product-card small {
+  display: block;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+  font-size: 14px;
+}
+
+
+.btn-add-cart {
+  background: black;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-add-cart:hover {
+  background: #333;
+}
+
+/* ===========================
+   FILTRARE / HEADER
+=========================== */
+.buyer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===========================
+   MESAJ CENTRAL
+=========================== */
+.centered-message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+.message-box {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-ok {
+  background: black;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-ok:hover {
+  background: #444;
+}
+
+
+/* ===========================
+   FILTRARE / HEADER
+=========================== */
+.buyer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-right: 80px; /* 💡 mutăm filtrul mai spre interiorul paginii */
+  padding-left: 20px;  /* puțin spațiu în stânga pentru echilibru */
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 6px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.sort-controls label {
+  font-weight: 500;
+  color: #333;
+}
+
+.sort-controls select {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 14px;
+}
+
+/* ===========================
+   COȘ DE CUMPĂRĂTURI
+=========================== */
+
+.cart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ✅ doar 2 pe rând */
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.cart-card {
+  display: flex;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.cart-card:hover {
+  transform: translateY(-4px);
+}
+
+.cart-card img {
+  width: 200px;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f8f8f8;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cart-actions input {
+  width: 70px;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.btn-remove {
+  background: #d9534f;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-remove:hover {
+  background: #c9302c;
+}
+
+/* ===========================
+   SUMAR COMANDĂ
+=========================== */
+.cart-summary {
+ position: relative;
+  bottom: 0;
+  margin: 0 auto; /* ✅ centrat orizontal */
+  background: rgba(255, 255, 255, 0.97);
+  padding: 25px 35px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 420px;
+  text-align: center;
+}
+
+.cart-summary h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cart-summary p {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.btn-checkout {
+  background: black;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.btn-checkout:hover {
+  background: #333;
+}
