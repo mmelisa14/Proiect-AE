@@ -26,7 +26,7 @@ export default function OrdersView() {
     }
   };
 
-  // ✅ Filtrare după status și dată
+  // Filtrare după status și dată
   const handleFilter = () => {
     let filtered = [...orders];
     if (statusFilter) {
@@ -40,7 +40,7 @@ export default function OrdersView() {
     setFilteredOrders(filtered);
   };
 
-  // ✅ Schimbare status produs comandat
+  // Schimbare status produs comandat
   const handleStatusChange = async (id, newStatus) => {
     try {
       const res = await api.put(`/orderitems/${id}/status`, { status: newStatus });
@@ -72,7 +72,7 @@ export default function OrdersView() {
         flexDirection: "column",
       }}
     >
-      {/* 🔹 Header cu filtre */}
+      {}
       <div className="orders-header">
         <h2>Comenzi primite</h2>
 
@@ -101,7 +101,7 @@ export default function OrdersView() {
         </div>
       </div>
 
-      {/* 🔹 Lista comenzilor */}
+      {/*  Lista comenzilor */}
       <div className="orders-grid">
         {filteredOrders.length === 0 ? (
           <p>Nu există comenzi pentru produsele tale.</p>

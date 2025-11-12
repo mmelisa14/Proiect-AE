@@ -1,4 +1,4 @@
-// server/index.js
+
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -26,11 +26,11 @@ app.use(cors());
 app.use(morgan("dev"));
 app.use(express.json());
 
-// 🔹 Servire fișiere statice (imagini încărcate)
+//   fișiere statice 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/orderitems", orderItemRoutes);
 
-// 🔹 Rute API
+// Rute API
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use("/products", productRoutes);
@@ -38,12 +38,12 @@ app.use("/orders", orderRoutes);
 app.use("/orderitems", orderItemRoutes);
 app.use("/seller", sellerRoutes);
 
-// 🔹 Rută test
+// Rută test
 app.get("/", (req, res) => {
   res.status(200).json({ message: "Hello from Proiect AE backend 🚀" });
 });
 
-// 🔹 Pornire server (fără să modifice tabelele)
+//  Pornire server 
 app.listen(PORT, async () => {
   try {
     await sequelize.authenticate();

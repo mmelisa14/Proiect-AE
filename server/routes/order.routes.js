@@ -4,7 +4,7 @@ const { Order, OrderItem, Product, User } = require('../database/models');
 const router = express.Router();
 
 /* ================================
-   🟢 1️⃣ Creare comandă (checkout)
+Creare comandă (checkout)
 ================================ */
 router.post('/', verifyToken, async (req, res) => {
   const userId = req.userId;
@@ -18,7 +18,7 @@ router.post('/', verifyToken, async (req, res) => {
     let totalPrice = 0;
     const orderItemsData = [];
 
-    // Verifică disponibilitatea fiecărui produs
+    //  disponibilitatea 
     for (const item of items) {
       const product = await Product.findByPk(item.productId);
       if (!product) {
@@ -32,7 +32,7 @@ router.post('/', verifyToken, async (req, res) => {
         });
       }
 
-      // calculează subtotal și actualizează stocul
+      // 
       const subtotal = product.price * item.quantity;
       totalPrice += subtotal;
       orderItemsData.push({
@@ -41,14 +41,14 @@ router.post('/', verifyToken, async (req, res) => {
         price: product.price,
       });
 
-      // scade stocul produsului
+      
       product.stock -= item.quantity;
       await product.save();
     }
 
 
 
-    // Creează comanda principală
+    // Creează comanda
     const order = await Order.create({
       userId,
       totalPrice,
@@ -71,7 +71,7 @@ router.post('/', verifyToken, async (req, res) => {
 });
 
 /* ================================
-   🔵 2️⃣ Comenzile utilizatorului (client)
+Comenzile utilizatorului (client)
 ================================ */
 router.get('/', verifyToken, async (req, res) => {
   try {
@@ -86,7 +86,7 @@ router.get('/', verifyToken, async (req, res) => {
 });
 
 /* ================================
-   🟣 3️⃣ Comenzile pentru vânzător (produsele sale)
+   Comenzile pentru vânzător (produsele sale)
 ================================ */
 router.get('/seller', verifyToken, async (req, res) => {
   try {
@@ -126,7 +126,7 @@ router.get('/seller', verifyToken, async (req, res) => {
 });
 
 /* ================================
-   🟠 4️⃣ Actualizare status comandă
+Actualizare status comandă
 ================================ */
 router.put('/:id', verifyToken, async (req, res) => {
   try {
@@ -147,7 +147,7 @@ router.put('/:id', verifyToken, async (req, res) => {
 });
 
 /* ================================
-   🔴 5️⃣ Ștergere comandă
+Ștergere comandă
 ================================ */
 router.delete('/:id', verifyToken, async (req, res) => {
   try {

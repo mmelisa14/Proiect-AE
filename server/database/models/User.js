@@ -9,7 +9,7 @@ const User = sequelize.define("User", {
   email: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true, // ✅ email unic
+    unique: true, 
   },
   password: {
     type: DataTypes.STRING,
@@ -20,7 +20,7 @@ const User = sequelize.define("User", {
     defaultValue: "cumparator",
   },
 
-  // ✅ ADĂUGĂ aceste câmpuri noi:
+  
   address: {
     type: DataTypes.STRING,
     allowNull: true,

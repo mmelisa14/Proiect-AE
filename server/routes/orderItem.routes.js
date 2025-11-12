@@ -6,7 +6,7 @@ const { OrderItem, Product, Order, User } = require("../database/models");
 const router = express.Router();
 
 /* ================================
-   🟣 1️⃣ Toate comenzile pentru vânzător (OrderItems)
+Toate comenzile pentru vânzător (OrderItems)
 ================================ */
 router.get("/", verifyToken, async (req, res) => {
   try {
@@ -50,7 +50,7 @@ router.get("/", verifyToken, async (req, res) => {
 });
 
 /* ================================
-   🟢 2️⃣ Actualizare status pentru produsul comandat
+Actualizare status pentru produsul comandat
 ================================ */
 router.put("/:id/status", verifyToken, async (req, res) => {
   try {
@@ -78,27 +78,31 @@ router.put("/:id/status", verifyToken, async (req, res) => {
       });
     }
 
-    // 🔹 Actualizează produsul comandat
+    // Actualizează produsul comandat
     await item.update({ status });
 
-    // 🟢 După actualizarea unui OrderItem:
+    // După actualizarea unui OrderItem:
     const updatedItem = await OrderItem.findByPk(req.params.id, { include: [Product] });
     const orderId = updatedItem.orderId;
 
-    // 🔹 Verificăm toate produsele din comanda respectivă
+    // Verifică toate produsele din comanda respectivă
     const items = await OrderItem.findAll({ where: { orderId } });
     const allStatuses = items.map((i) => i.status);
 
-    // 🔸 Logica de sincronizare a comenzii
-    if (allStatuses.every((s) => s === "Livrată")) {
-      await Order.update({ status: "Livrată" }, { where: { id: orderId } });
-    } else if (allStatuses.every((s) => s === "Trimisă")) {
-      await Order.update({ status: "Trimisă" }, { where: { id: orderId } });
-    } else if (allStatuses.every((s) => s === "În procesare")) {
-      await Order.update({ status: "În procesare" }, { where: { id: orderId } });
-    } else {
-      await Order.update({ status: "Comandă primită" }, { where: { id: orderId } });
-    }
+    
+
+if (allStatuses.every((s) => s === "Livrată")) {
+  await Order.update({ status: "Livrată" }, { where: { id: orderId } });
+} else if (allStatuses.every((s) => s === "Trimisă")) {
+  await Order.update({ status: "Trimisă" }, { where: { id: orderId } });
+} else if (allStatuses.every((s) => s === "În procesare")) {
+  await Order.update({ status: "În procesare" }, { where: { id: orderId } });
+} else if (allStatuses.every((s) => s === "Anulată")) {
+  await Order.update({ status: "Anulată" }, { where: { id: orderId } });
+} else {
+  await Order.update({ status: "Comandă primită" }, { where: { id: orderId } });
+}
+
 
     // ✅ Trimitem răspunsul final
     res.status(200).json({ success: true, message: "Status actualizat.", data: item });

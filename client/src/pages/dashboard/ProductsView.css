@@ -41,18 +41,18 @@
   background: #333;
 } 
 
-/* Dacă vrei un efect mai subtil (semi-transparent peste alb) */
+
 .products-view::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.7); /* luminozitate subtilă */
+  background: rgba(255, 255, 255, 0.7); 
   z-index: 0;
 }
 
 .products-view > * {
   position: relative;
-  z-index: 1; /* ca textul și cardurile să fie deasupra fundalului */
+  z-index: 1; 
 } 
 .products-header {
   display: flex;
@@ -334,7 +334,7 @@
   background: transparent;
   border-radius: 15px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  width: 350px; /* aici controlezi lățimea reală */
+  width: 350px; 
   min-height: 450px;
   display: flex;
   flex-direction: column;

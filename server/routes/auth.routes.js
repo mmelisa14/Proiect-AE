@@ -10,13 +10,13 @@ const { verifyToken } = require("../middleware/authMiddleware");
 const router = express.Router();
 
 /* ================================================
-   🔹 LOGIN UTILIZATOR
+LOGIN UTILIZATOR
    ================================================ */
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    // caută utilizatorul după email
+    
     const existingUser = await User.findOne({ where: { email } });
 
     if (!existingUser) {
@@ -26,7 +26,7 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    // compară parola introdusă cu cea hash-uită din DB
+    
     const isPasswordValid = await bcrypt.compare(password, existingUser.password);
     if (!isPasswordValid) {
       return res.status(400).json({
@@ -46,7 +46,7 @@ router.post('/login', async (req, res) => {
       { expiresIn: '1h' }
     );
 
-    // nu trimitem parola înapoi la client
+    
     const userData = {
       id: existingUser.id,
       name: existingUser.name,
@@ -71,7 +71,7 @@ router.post('/login', async (req, res) => {
 });
 
 /* ================================================
-   🔹 VERIFICARE TOKEN
+   VERIFICARE TOKEN
    ================================================ */
 router.post('/check', (req, res) => {
   const { token } = req.body;
@@ -99,13 +99,13 @@ router.post('/check', (req, res) => {
 });
 
 
-// 🔹 Obține datele utilizatorului
+// Obține datele utilizatorului
 router.get("/me", verifyToken, async (req, res) => {
   const user = await User.findByPk(req.userId);
   res.status(200).json({ success: true, data: user });
 });
 
-// 🔹 Actualizează datele utilizatorului
+// Actualizează datele utilizatorului
 router.put("/update", verifyToken, async (req, res) => {
   const user = await User.findByPk(req.userId);
   if (!user) return res.status(404).json({ success: false, message: "User not found" });
@@ -122,7 +122,7 @@ router.put("/update", verifyToken, async (req, res) => {
   res.status(200).json({ success: true, message: "User updated", data: user });
 });
 
-// 🔹 Șterge contul utilizatorului
+// Șterge contul utilizatorului
 router.delete("/delete", verifyToken, async (req, res) => {
   const user = await User.findByPk(req.userId);
   if (!user) return res.status(404).json({ success: false, message: "User not found" });
@@ -131,7 +131,7 @@ router.delete("/delete", verifyToken, async (req, res) => {
   res.status(200).json({ success: true, message: "Account deleted" });
 });
 
-// 🔹 Statistici (nr produse & comenzi)
+// Statistici (nr produse & comenzi)
 router.get("/stats/user", verifyToken, async (req, res) => {
   const { Product, Order } = require("../database/models");
 

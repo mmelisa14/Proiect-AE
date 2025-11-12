@@ -17,7 +17,7 @@ export default function BuyerCartView() {
   useEffect(() => {
     const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
     setTotal(subtotal);
-    setShipping(subtotal < 1000 && subtotal > 0 ? 20 : 0); // 🚚 transport
+    setShipping(subtotal < 1000 && subtotal > 0 ? 20 : 0); 
   }, [cart]);
 
   const updateQty = (id, qty, stock) => {

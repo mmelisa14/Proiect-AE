@@ -20,11 +20,11 @@ const handleSubmit = async (e) => {
     const res = await api.post("/auth/login", formData);
     const { token, user } = res.data;
 
-    // salvăm tokenul și datele utilizatorului
+    
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(user));
 
-    // redirecționare în funcție de rol
+    
     if (user.role === "vanzator") {
       navigate("/dashboard");
     } else {

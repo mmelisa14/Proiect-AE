@@ -12,7 +12,7 @@ export default function ProfileView() {
 
   if (token) api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-  // 🟢 Preia datele utilizatorului + statistici
+  //  Preia datele utilizatorului + statistici
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -41,7 +41,7 @@ export default function ProfileView() {
     fetchStats();
   }, []);
 
-  // 🔄 Schimbare date personale
+  // Schimbare date personale
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });

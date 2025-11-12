@@ -6,17 +6,15 @@ const { verifyToken } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-/* ================================
-   ⚙️ Multer config pentru upload imagini
-================================ */
+
 const fs = require("fs");
 
-// 🧩 Configurare multer corectă pentru salvare imagini
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const uploadPath = path.join(__dirname, "../uploads/products");
 
-    // ✅ verificăm dacă folderul există; dacă nu, îl creăm automat
+    
     if (!fs.existsSync(uploadPath)) {
       fs.mkdirSync(uploadPath, { recursive: true });
     }
@@ -42,9 +40,7 @@ const upload = multer({
   },
 });
 
-/* ================================
-   🟢 1️⃣ Create Product (Vânzător autenticat)
-================================ */
+
 router.post("/", verifyToken, upload.single("image"), async (req, res) => {
   try {
     const { name, description, price, stock, userId } = req.body;
@@ -74,9 +70,7 @@ router.post("/", verifyToken, upload.single("image"), async (req, res) => {
   }
 });
 
-/* ================================
-   🔵 2️⃣ Get All Products (toți)
-================================ */
+
 router.get("/", async (req, res) => {
   try {
     const products = await Product.findAll();
@@ -94,9 +88,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-/* ================================
-   🔹 3️⃣ Get Products by User (vânzător)
-================================ */
+
 router.get("/user/:userId", verifyToken, async (req, res) => {
   try {
     const { userId } = req.params;
@@ -118,9 +110,7 @@ router.get("/user/:userId", verifyToken, async (req, res) => {
   }
 });
 
-/* ================================
-   🟠 4️⃣ Update Product (doar creatorul)
-================================ */
+
 router.put("/:id", verifyToken, upload.single("image"), async (req, res) => {
   try {
     const { id } = req.params;
@@ -152,9 +142,7 @@ router.put("/:id", verifyToken, upload.single("image"), async (req, res) => {
   }
 });
 
-/* ================================
-   🔴 5️⃣ Delete Product (doar creatorul)
-================================ */
+
 router.delete("/:id", verifyToken, async (req, res) => {
   try {
     const { id } = req.params;
@@ -183,9 +171,7 @@ router.delete("/:id", verifyToken, async (req, res) => {
   }
 });
 
-/* ================================
-   🧮 6️⃣ Actualizare stoc
-================================ */
+
 router.put("/:id/stock", verifyToken, async (req, res) => {
   try {
     const { id } = req.params;

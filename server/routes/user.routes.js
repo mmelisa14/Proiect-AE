@@ -7,7 +7,7 @@ const { User, Order } = require("../database/models");
 const router = express.Router();
 
 /* ================================
-   1️⃣ Creare utilizator (Register)
+Creare utilizator 
 ================================ */
 router.post("/", async (req, res) => {
   try {
@@ -47,7 +47,7 @@ router.post("/", async (req, res) => {
 });
 
 /* ================================
-   2️⃣ Obține toți utilizatorii (admin)
+Obține toți utilizatorii 
 ================================ */
 router.get("/", verifyToken, async (req, res) => {
   try {
@@ -83,7 +83,7 @@ router.get("/:id", verifyToken, async (req, res) => {
 });
 
 /* ================================
-   3️⃣ Actualizare date personale
+Actualizare date personale
 ================================ */
 router.put("/:id", verifyToken, async (req, res) => {
   const id = req.params.id;
@@ -99,12 +99,12 @@ router.put("/:id", verifyToken, async (req, res) => {
       return res.status(403).json({ success: false, message: "Acces interzis" });
     }
 
-    // Actualizăm doar câmpurile primite
+// Actualizăm doar câmpurile primite
     user.name = name || user.name;
     user.address = address || user.address;
     user.phone = phone || user.phone;
 
-    await user.save(); // 🔥 salvăm efectiv modificările în DB
+    await user.save(); 
 
     delete user.dataValues.password;
 
@@ -114,7 +114,7 @@ router.put("/:id", verifyToken, async (req, res) => {
       data: user,
     });
   } catch (err) {
-    console.error("❌ Eroare la actualizarea userului:", err);
+    console.error(" Eroare la actualizarea userului:", err);
     res.status(500).json({
       success: false,
       message: "Eroare la actualizare user",
@@ -124,7 +124,7 @@ router.put("/:id", verifyToken, async (req, res) => {
 });
 
 /* ================================
-   4️⃣ Ștergere cont
+ Ștergere cont
 ================================ */
 router.delete("/:id", verifyToken, async (req, res) => {
   try {
@@ -144,11 +144,9 @@ router.delete("/:id", verifyToken, async (req, res) => {
   }
 });
 
+
 /* ================================
-   5️⃣ Statistici utilizator (număr comenzi)
-================================ */
-/* ================================
-   5️⃣ Statistici utilizator (produse și comenzi)
+Statistici utilizator (produse și comenzi)
 ================================ */
 router.get("/stats", verifyToken, async (req, res) => {
   try {
@@ -158,11 +156,11 @@ router.get("/stats", verifyToken, async (req, res) => {
     let products = 0;
     let orders = 0;
 
-    // Dacă este vânzător ➜ număr produse create + comenzi primite
+    
     if (user.role === "vanzator" || user.role === "seller") {
       products = await Product.count({ where: { createdBy: req.userId } });
 
-      // număr comenzi DISTINCTE (nu order items)
+      
       const orderItems = await OrderItem.findAll({
         include: [{ model: Product, where: { createdBy: req.userId } }],
         attributes: ["orderId"],
@@ -171,7 +169,7 @@ router.get("/stats", verifyToken, async (req, res) => {
       orders = orderItems.length;
     }
 
-    // Dacă este cumpărător ➜ doar număr comenzi plasate
+    
     if (user.role === "cumparator" || user.role === "buyer") {
       orders = await Order.count({ where: { userId: req.userId } });
     }
@@ -189,12 +187,12 @@ router.get("/stats", verifyToken, async (req, res) => {
   }
 });
 
-// ✅ Numărul de comenzi plasate de cumpărător (versiune separată)
+
 router.get("/orders-count", verifyToken, async (req, res) => {
   try {
     const userId = req.userId;
 
-    // Numărăm comenzile din tabela "Orders" care aparțin utilizatorului logat
+    
     const ordersCount = await Order.count({
       where: { userId },
     });
@@ -204,7 +202,7 @@ router.get("/orders-count", verifyToken, async (req, res) => {
       data: { ordersCount },
     });
   } catch (err) {
-    console.error("❌ Eroare la calcularea comenzilor utilizatorului:", err);
+    console.error(" Eroare la calcularea comenzilor utilizatorului:", err);
     res.status(500).json({
       success: false,
       message: "Eroare la preluarea numărului de comenzi",

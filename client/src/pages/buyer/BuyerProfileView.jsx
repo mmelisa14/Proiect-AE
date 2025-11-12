@@ -13,7 +13,7 @@ const BuyerProfileView = () => {
     phone: "",
   });
 
-  // 🔹 Preluăm userul din baza de date dacă există token și ID
+  //  userul din baza de date dacă există token și ID
   useEffect(() => {
     const fetchUser = async () => {
       const storedUser = JSON.parse(localStorage.getItem("user"));
@@ -34,7 +34,7 @@ const BuyerProfileView = () => {
         });
       } catch (err) {
         console.error("Eroare la preluarea utilizatorului:", err);
-        // fallback la localStorage dacă API-ul eșuează
+        
         const fallback = JSON.parse(localStorage.getItem("user"));
         setUser(fallback);
         setForm({
@@ -50,7 +50,7 @@ const BuyerProfileView = () => {
     fetchOrdersCount();
   }, []);
 
-  // 🔹 Funcție pentru numărul de comenzi plasate
+ 
   const fetchOrdersCount = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -122,7 +122,7 @@ setOrdersCount(res.data.data.ordersCount);
         backgroundImage: "url('/images/fundal2.jpeg')",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center center",
-        backgroundSize: "cover", // 🔹 întinde imaginea pe toată zona
+        backgroundSize: "cover", 
         minHeight: "100vh",
         width: "100%",
         display: "flex",

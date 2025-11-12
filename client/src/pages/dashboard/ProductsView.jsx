@@ -5,8 +5,8 @@ import "./ProductsView.css";
 
 export default function ProductsView() {
   const [products, setProducts] = useState([]);
-  const [showForm, setShowForm] = useState(false); // new product form
-  const [editingProduct, setEditingProduct] = useState(null); // product being edited
+  const [showForm, setShowForm] = useState(false); 
+  const [editingProduct, setEditingProduct] = useState(null); 
   const [imagePreview, setImagePreview] = useState(null);
   const [imageName, setImageName] = useState("Nicio imagine selectată");
 
@@ -16,7 +16,7 @@ export default function ProductsView() {
   useEffect(() => {
     if (token) api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     fetchProducts();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [token]);
 
   const fetchProducts = async () => {
@@ -28,7 +28,7 @@ export default function ProductsView() {
     }
   };
 
-  // CREATE (kept as small form toggle)
+  
   const [newProduct, setNewProduct] = useState({
     name: "",
     price: "",
@@ -67,7 +67,7 @@ export default function ProductsView() {
         },
       });
 
-      // reset
+      
       setNewProduct({ name: "", price: "", stock: "", description: "", image: null });
       setImagePreview(null);
       setImageName("Nicio imagine selectată");
@@ -93,17 +93,17 @@ export default function ProductsView() {
     }
   };
 
-  // OPEN EDIT
+  
   const openEdit = (product) => {
     setEditingProduct({
       ...product,
-      imageFile: null, // will hold a File if user chooses new image
+      imageFile: null, 
     });
     setImagePreview(null);
     setImageName("Nicio imagine selectată");
   };
 
-  // HANDLE EDIT CHANGE
+  
   const handleEditChange = (e) => {
     const { name, value, files } = e.target;
     if (name === "image" && files && files[0]) {
@@ -116,7 +116,7 @@ export default function ProductsView() {
     }
   };
 
-  // SUBMIT EDIT
+  
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -146,14 +146,14 @@ export default function ProductsView() {
     }
   };
 
-  // CLOSE EDIT
+  
   const closeEdit = () => {
     setEditingProduct(null);
     setImagePreview(null);
     setImageName("Nicio imagine selectată");
   };
 
-  // Tiny inline ProductCard component
+ 
   const ProductCard = ({ p }) => (
     <div className="product-card">
       <img src={`http://localhost:3000/uploads/products/${p.image}`} alt={p.name} />

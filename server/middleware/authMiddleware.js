@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 
 /**
  * Middleware pentru validarea tokenului JWT
- * Acceptă atât TOKEN_SECRET cât și JWT_SECRET, pentru compatibilitate.
+ 
  */
 const verifyToken = (req, res, next) => {
   const bearerToken = req.headers["authorization"];
@@ -20,7 +20,7 @@ const verifyToken = (req, res, next) => {
       .json({ success: false, message: "Token inexistent." });
   }
 
-  // 🔹 încearcă verificarea cu TOKEN_SECRET, apoi cu JWT_SECRET
+  //  verificarea cu TOKEN_SECRET, apoi cu JWT_SECRET
   try {
     let decoded;
     try {
@@ -35,7 +35,7 @@ const verifyToken = (req, res, next) => {
         .json({ success: false, message: "Token invalid sau corupt." });
     }
 
-    // ✅ Setăm datele în request
+    
     req.userId = decoded.id;
     req.userRole = decoded.role;
 
@@ -46,9 +46,9 @@ const verifyToken = (req, res, next) => {
   }
 };
 
-/**
- * Middleware pentru restricționare acces doar la admini
- */
+
+ //restricționare acces doar la admini
+ 
 const isAdmin = (req, res, next) => {
   if (req.userRole !== "admin") {
     return res

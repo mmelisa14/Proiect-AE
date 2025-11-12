@@ -9,7 +9,7 @@ import ProfileView from './dashboard/ProfileView';
 
 export default function Dashboard() {
   const [view, setView] = useState('products'); // 'products' | 'orders' | 'profile'
-  const [selected, setSelected] = useState(null); // produs sau comanda selectată
+  const [selected, setSelected] = useState(null); 
 
   return (
     <div className="dashboard-root">
@@ -17,7 +17,7 @@ export default function Dashboard() {
       <div className="dashboard-content">
         {view === 'products' && <ProductsView onSelect={setSelected} />}
         {view === 'orders' && <OrdersView onSelect={setSelected} />}
-        {view === 'profile' && <ProfileView />} {/* ✅ înlocuit */}
+        {view === 'profile' && <ProfileView />} {/*  înlocuit */}
       </div>
     </div>
   );
